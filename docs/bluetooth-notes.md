@@ -12,12 +12,17 @@ experiments so the `Receipt Printer` app folder can stand on its own.
 
 ## Confirmed BLE path
 
-The printer exposes a working BLE write characteristic on macOS:
+The printer exposes multiple BLE write characteristics on macOS. The most
+reliable raster print path found during testing is:
 
-- Characteristic: `49535343-8841-43F4-A8D4-ECBE34729BB3`
+- Characteristic: `BEF8D6C9-9C21-4C9E-B632-BD58C1009F9F`
+- Stable raster settings: 128 byte chunks, write with response, no artificial
+  chunk delay
 
-The first confirmed BLE print from the Mac was a three-line text test written
-to that characteristic.
+This characteristic printed the dog, butterfly, and moth first-frame raster
+tests cleanly over Bluetooth. Dense full-width images can still show visible
+banding, but this path avoided the raster corruption seen on other
+characteristics.
 
 ## Discovered BLE services
 
@@ -29,7 +34,26 @@ to that characteristic.
 - `000018F0-0000-1000-8000-00805F9B34FB`
   - `00002AF1-0000-1000-8000-00805F9B34FB` (`write-without-response`, `write`)
 
-Only the first write characteristic above has been confirmed to print.
+All three writable characteristics accepted text probes. For full raster
+printing, `BEF8D6C9-9C21-4C9E-B632-BD58C1009F9F` was the reliable channel.
+`00002AF1-0000-1000-8000-00805F9B34FB` produced raster gibberish during
+testing.
+
+## Failed or rejected experiments
+
+These are recorded to avoid repeating them during future tuning:
+
+- Larger BLE raster chunks were not reliable across images. Some values printed
+  one source image, then produced gibberish on another. The app default is kept
+  at the cross-image confirmed 128 byte size.
+- `00002AF1-0000-1000-8000-00805F9B34FB` accepted simple text but produced
+  raster gibberish.
+- Printer tuning commands tried during testing, including `ESC 7 ...` and
+  `GS ( K ...`, produced gibberish or disconnects on this printer.
+- Splitting one image into separate raster bands made the visible banding worse
+  because the boundaries became more distinct.
+- Experimental dithering modes are not part of the browser path. The stable app
+  path scales, thresholds, and sends the raster bytes directly.
 
 ## RFCOMM / classic Bluetooth
 

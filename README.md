@@ -7,10 +7,11 @@ Printing to a receipt printer shouldn't be so hard. My setup is a Mac and a "Aib
 - opens a local page
 - lets you choose an image
 - previews the image in the browser
-- sends the image to the working Mac USB printer backend
-- can also send the image over the confirmed Bluetooth BLE printer path
-- scales images to the printer's full width (`576px`)
-- can print animated GIFs frame-by-frame
+- sends the image over the confirmed Bluetooth BLE printer path by default
+- supports the local ESC/POS printer backends in `mac_ble_backend.py` and `mac_usb_backend.py`
+- scales images to the printer's full width (`576px`) without cropping
+- can add top/bottom raster padding, rotate 180 degrees, and pause between GIF frames
+- can print all GIF frames, the first frame, or a custom frame range
 
 ## Project layout
 

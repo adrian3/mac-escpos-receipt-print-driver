@@ -48,17 +48,37 @@ class MacUsbPrinter:
     def feed(self, lines=3):
         self.write(b"\n" * lines)
 
+    def feed_dots(self, dots=0):
+        remaining = max(0, int(dots))
+        while remaining > 0:
+            chunk = min(255, remaining)
+            self.write(b"\x1bJ" + bytes([chunk]))
+            remaining -= chunk
+
     def cut(self):
         self.write(b"\x1d\x56\x00")
 
-    def print_raster_frames(self, raster_frames, frame_feed=1, tail_feed=4, cut=False):
+    def print_raster_frames(
+        self,
+        raster_frames,
+        frame_feed=1,
+        tail_feed=4,
+        cut=False,
+        frame_pause=0.15,
+        top_feed_dots=0,
+        bottom_feed_dots=0,
+    ):
         self.init()
 
         for index, raster in enumerate(raster_frames):
+            self.feed_dots(top_feed_dots)
             self.write(raster, timeout=10000)
-            time.sleep(0.15)
-            if index < len(raster_frames) - 1 and frame_feed > 0:
-                self.feed(frame_feed)
+            self.feed_dots(bottom_feed_dots)
+            if index < len(raster_frames) - 1:
+                if frame_feed > 0:
+                    self.feed(frame_feed)
+                if frame_pause > 0:
+                    time.sleep(frame_pause)
 
         if tail_feed > 0:
             self.feed(tail_feed)
