@@ -15,7 +15,7 @@ from print_pipeline import DOTS_PER_INCH, MAX_WIDTH, prepare_print_job
 
 APP_DIR = Path(__file__).resolve().parent
 PORT = int(os.environ.get("PORT", "4317"))
-APP_VERSION = "2026-07-31-custom-frame-range"
+APP_VERSION = "2026-09-11-padding-regression-tests"
 
 
 def _payload_float(payload, key, default):

@@ -19,6 +19,7 @@ Printing to a receipt printer shouldn't be so hard. My setup is a Mac and a "Aib
 - `mac_usb_backend.py`: working USB ESC/POS backend
 - `mac_ble_backend.py`: working BLE ESC/POS backend for the `BlueTooth Printer`
 - `print_pipeline.py`: shared frame preparation, scaling, and ESC/POS raster generation
+- `test_print_pipeline.py`: non-printing regression checks for GIF frame padding
 - `ble_escpos_printer.py`: standalone BLE command-line printer utility
 - `docs/bluetooth-notes.md`: preserved hardware and protocol notes from discovery/probing
 
